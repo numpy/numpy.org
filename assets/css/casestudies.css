@@ -9,18 +9,33 @@
     font-size: 27px;
 }
 
+/* Lets the card grid below adapt to the width of this column of the page. */
+.casestudies > .container {
+    container-type: inline-size;
+}
+
+/* Cards share title / image / text rows via subgrid, so images line up however
+   a translated title wraps; `1fr` text rows keep the cards the same height. */
 .casestudies-box-container {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(275px, 100%), 350px));
+    grid-auto-rows: auto auto 1fr;
+    justify-content: space-around;
 }
 
 .casestudies-box-content {
-    height: 450px;
-    min-width: 275px;
-    width: 350px;
-    margin: 30px auto;
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    margin: 30px 0;
     border-radius: 3px;
+}
+
+/* With room for three 350px columns, centre a card left alone on the last row. */
+@container (min-width: 1050px) {
+    .casestudies-box-content:last-child:nth-child(3n + 1) {
+        grid-column: 2;
+    }
 }
 
 .casestudies-box-title {
@@ -29,26 +44,19 @@
     text-transform: uppercase;
 }
 
+/* Same shape for every image, whatever the aspect ratio of the file. */
+.casestudies-box-content img {
+    width: 100%;
+    aspect-ratio: 8 / 5;
+    object-fit: cover;
+}
+
 .casestudies-box-text {
     margin: 30px 15px;
     font-size: 14px;
 }
 
-@media only screen and (max-width: 1300px) {
-    .casestudies-box-container {
-        justify-content: center;
-    }
-}
-
-@media only screen and (min-width: 600px) and (max-width: 700px) {
-    .casestudies-box-container {
-        flex-direction: column;
-        align-items: center;
-    }
-}
-
 .casestudies-underline {
-    display: inline-block;
     -webkit-transform: perspective(1px) translateZ(0);
     transform: perspective(1px) translateZ(0);
     border: .02em solid var(--pst-color-border);
