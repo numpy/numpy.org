@@ -176,8 +176,8 @@ params:
         alttext: Um gráfico com uma curva em forma de sino.
         img: /images/content_images/sc_dom_img/bayesian_inference.svg
         links:
-          - url: https://pystan.readthedocs.io/en/latest/
-            label: PyStan
+          - url: https://cmdstanpy.readthedocs.io/
+            label: CmdStanPy
           - url: https://docs.pymc.io/
             label: PyMC
           - url: https://arviz-devs.github.io/arviz/
