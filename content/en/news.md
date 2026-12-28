@@ -1,9 +1,27 @@
 ---
 title: "News"
 sidebar: false
-newsHeader: "NumPy 2.5.0 released"
-date: 2026-06-21
+newsHeader: "NumPy 2.6.0 released"
+date: 2026-12-28
 ---
+
+### NumPy 2.6.0 released
+
+_28 Dec, 2026_ -- NumPy 2.6.0 is an unusually large release. Performance work
+speeds up ufunc calls, small-array reductions, and method dispatch. Free
+threading and StringDType have seen continued improvement, and long standing
+deprecations have been expired.
+Highlights:
+
+- Wheels for Emscripten/Pyodide, Android, and iOS
+- RISC-V is now a Tier 3 platform
+- New functions numpy.top_k, numpy.minmax
+- New mask-aware helpers in numpy.ma
+- Shape typing now covers nearly the whole API
+- Both partition/argpartition accept a descending keyword
+
+This release supports Python versions 3.12-3.15. Wheels and sdist are on PyPI only.
+
 
 ### NumPy 2.5.0 released
 
@@ -518,6 +536,7 @@ Here is a list of NumPy releases, with links to release notes. Bugfix
 releases (only the `z` changes in the `x.y.z` version number) have no new
 features; minor releases (the `y` increases) do.
 
+- NumPy 2.6.0 ([release notes](https://github.com/numpy/numpy/releases/tag/v2.6.0)) -- _28 Dec 2026_.
 - NumPy 2.5.5 ([release notes](https://github.com/numpy/numpy/releases/tag/v2.5.5)) -- _15 Nov 2026_.
 - NumPy 2.5.4 ([release notes](https://github.com/numpy/numpy/releases/tag/v2.5.4)) -- _10 Oct 2026_.
 - NumPy 2.5.3 ([release notes](https://github.com/numpy/numpy/releases/tag/v2.5.3)) -- _6 Sep 2026_.
